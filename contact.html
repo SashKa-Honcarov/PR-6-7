@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Agridera Seeds</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500&family=Roboto:wght@400;500&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <section class="hero-wrapper tomato-page">
+            <div class="container hero-container">
+                <header class="site-header">
+                    <div class="logo">
+                        <img src="images/Logo@2x.png" alt="Agridera Logo">
+                    </div>
+                    <div class="header-right">
+                        <div class="search-container">
+                            <input type="text" placeholder="Search">
+                            <img src="images/ico_search.png" alt="Search">
+                        </div>
+                        <div class="menu-toggle">☰</div>
+                        <nav class="main-nav">
+                            <ul>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="#">Company Profile</a></li>
+                                <li><a href="ananas.html">Products</a></li>
+                                <li><a href="#">Services</a></li>
+                                <li><a href="#">R & D</a></li>
+                                <li><a href="contact.html" class="active">Contact</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </header>
+            </div>
+        </section>
+
+        <section class="contact-hero-banner">
+            <img src="images/image7.jpg" alt="Contact Banner">
+        </section>
+
+        <main class="contact-section">
+            <div class="container contact-wrapper">
+                <h1 class="contact-title">Contact us</h1>
+                <div class="green-stars">*****</div>
+
+                <div v-if="cart.length > 0 && !orderSubmitted" style="margin-bottom: 40px; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <h3 style="color: #57984C; font-family: 'Roboto Slab', serif; margin-bottom: 20px;">Your Cart Items</h3>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid #eaeaea; text-align: left; color: #324950;">
+                                <th style="padding: 10px;">Image</th>
+                                <th style="padding: 10px;">Product Name</th>
+                                <th style="padding: 10px;">Description</th>
+                                <th style="padding: 10px; text-align: center;">Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="item in cart" :key="item.id" style="border-bottom: 1px solid #eaeaea;">
+                                <td style="padding: 10px;">
+                                    <img :src="'images/' + item.image" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                                </td>
+                                <td style="padding: 10px; font-family: 'Roboto Slab', serif; font-weight: bold; color: #57984C;">{{ item.title }}</td>
+                                <td style="padding: 10px; color: #666; font-size: 14px;">{{ item.short_text }}</td>
+                                <td style="padding: 10px; text-align: center;">
+                                    <button @click.prevent="removeFromCart(item.id)" style="background: #e74c3c; color: white; border: none; border-radius: 4px; padding: 5px 12px; cursor: pointer; font-weight: bold;">✖</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p v-if="cart.length === 0 && !orderSubmitted" style="margin-bottom: 40px; color: #666; font-size: 16px;">Ваш кошик порожній.</p>
+
+                <form class="grid-contact-form" @submit.prevent="makeOrder" v-if="!orderSubmitted">
+                    <div class="form-col">
+                        <div class="input-group">
+                            <label>Name *</label>
+                            <input type="text" v-model="contactFields.name" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Company Name</label>
+                            <input type="text" v-model="contactFields.company">
+                        </div>
+                        <div class="input-group">
+                            <label>Position</label>
+                            <input type="text" v-model="contactFields.position">
+                        </div>
+                        <div class="input-group">
+                            <label>City</label>
+                            <input type="text" v-model="contactFields.city">
+                        </div>
+                        <div class="input-group">
+                            <label>Country</label>
+                            <input type="text" v-model="contactFields.country">
+                        </div>
+                        <div class="input-group">
+                            <label>Telephone</label>
+                            <input type="tel" v-model="contactFields.phone">
+                        </div>
+                        <div class="input-group">
+                            <label>Email *</label>
+                            <input type="email" v-model="contactFields.email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-col">
+                        <div class="input-group">
+                            <label>You are a</label>
+                            <select v-model="contactFields.type">
+                                <option value="seed-producer">seed producer</option>
+                                <option value="distributor">distributor</option>
+                                <option value="farmer">farmer</option>
+                                <option value="other">other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>If other, please specify</label>
+                            <input type="text" v-model="contactFields.specify">
+                        </div>
+                        <div class="input-group flex-grow-group">
+                            <label>You are interested in</label>
+                            <textarea rows="14" v-model="contactFields.interest"></textarea>
+                        </div>
+                        <div class="captcha-row">
+                            <div class="captcha-image-block">
+                                <label>Please type this code</label>
+                                <div class="captcha-img-wrapper">
+                                    <span style="font-family: serif; font-style: italic; font-size: 20px; letter-spacing: 4px;">7 c j 3</span>
+                                </div>
+                            </div>
+                            <div class="captcha-input-block">
+                                <input type="text" class="captcha-input-field">
+                            </div>
+                            <div class="submit-block">
+                                <button type="submit" class="btn-green-pill">Send Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div v-if="orderSubmitted" style="background: #f4fce3; border-left: 4px solid #57984C; padding: 30px; margin-top: 20px;">
+                    <h3 style="color: #57984C; font-family: 'Roboto Slab', serif; margin-bottom: 15px;">Дякуємо за замовлення!</h3>
+                    <p style="color: #324950; margin-bottom: 10px;">Ваші дані:</p>
+                    <ul style="list-style: none; padding: 0; color: #555; line-height: 1.8;">
+                        <li v-if="contactFields.name"><strong>Ім'я:</strong> {{ contactFields.name }}</li>
+                        <li v-if="contactFields.email"><strong>Email:</strong> {{ contactFields.email }}</li>
+                        <li v-if="contactFields.phone"><strong>Телефон:</strong> {{ contactFields.phone }}</li>
+                        <li v-if="contactFields.company"><strong>Компанія:</strong> {{ contactFields.company }}</li>
+                        <li v-if="contactFields.interest"><strong>Зацікавленість:</strong> {{ contactFields.interest }}</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <section class="address-section">
+            <div class="container">
+                <div class="address-content">
+                    <h2 class="address-title">Our Address</h2>
+                    <div class="address-underline"></div>
+                    <div class="address-details">
+                        <p>AGRIDERA Seeds & Agriculture Ltd.</p>
+                        <p>P.O Box 103, Gedera 70750, Israel.</p>
+                        <p>Telephone: <span class="phone-color">+972 8 944 9222</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-top">
+                <div class="container footer-container">
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="#">PROFILE</a></li>
+                            <li><a href="#">MANAGEMENT</a></li>
+                            <li><a href="ananas.html">PRODUCTS</a></li>
+                            <li><a href="#">R&D</a></li>
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">SITEMAP</a></li>
+                            <li><a href="contact.html">CONTACT</a></li>
+                        </ul>
+                    </nav>
+                    <div class="footer-socials">
+                        <a href="#"><img src="images/Ico_in.png" alt="Linkedin"></a>
+                        <a href="#"><img src="images/Ico_inst.png" alt="Instagram"></a>
+                        <a href="#"><img src="images/Ico_tube.png" alt="YouTube"></a>
+                        <a href="#"><img src="images/Ico_tw.png" alt="Twitter"></a>
+                        <a href="#"><img src="images/Ico_fb.png" alt="Facebook"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">AGRIDERA SEEDS & AGRICULTURE LTD. © 2026</p>
+            </div>
+        </footer>
+    </div>
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNav = document.querySelector('.main-nav');
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

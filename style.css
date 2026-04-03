@@ -1,0 +1,948 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #FFFFFF;
+    color: #324950;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+}
+
+.hero-wrapper {
+    width: 100%;
+    height: 850px;
+    background: url('images/koloski.jpg') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-top: 280px; 
+}
+
+.site-header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    width: 140px;
+    height: auto;
+}
+
+.logo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: darken;
+}
+
+.header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.search-container {
+    width: 250px;
+    height: 25px;
+    border-bottom: 1px solid #324950;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: #324950;
+    width: 100%;
+}
+
+.search-container img {
+    width: 14px;
+    height: 14px;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.main-nav ul li a {
+    text-decoration: none;
+    font-family: 'Heebo', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #324950;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.main-title {
+    width: 100%;
+    max-width: 804px;
+    font-family: 'Roboto Slab', serif;
+    font-size: 36px;
+    color: #735440;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.btn-read-more {
+    display: inline-block;
+    background-color: #57984C;
+    color: #FFFFFF;
+    padding: 12px 24px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.crops-nav {
+    background: #FFF;
+    padding: 30px 0;
+}
+
+.crops-container-full {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.crop-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    min-width: 90px;
+}
+
+.crop-item span {
+    font-family: 'Roboto Slab', serif;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.about-company {
+    padding: 60px 0;
+    background-color: #F7F7F7;
+    position: relative;
+    overflow: hidden;
+}
+
+.union-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 80px auto;
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.info-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.info-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.stars-divider {
+    color: #57984C;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.info-description {
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 500px;
+}
+
+.info-image img {
+    width: 450px;
+    height: auto;
+}
+
+.main-activities {
+    padding: 80px 0;
+    background-color: #EBEBEB;
+    text-align: center;
+}
+
+.activities-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.stars-divider.centered {
+    margin: 15px auto 40px auto;
+    color: #57984C;
+    letter-spacing: 8px;
+}
+
+.activities-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.activity-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.activity-image-wrapper {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.img-cotton { width: 260px; height: auto; object-fit: contain; }
+.img-tomato { width: 180px; height: auto; object-fit: contain; }
+.img-sunflower { width: 220px; height: auto; object-fit: contain; }
+
+.activity-name {
+    font-family: 'Roboto Slab', serif;
+    color: #57984C;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.page-banner img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.activity-line {
+    width: 100px;
+    height: 2px;
+    background-color: #57984C;
+    margin-bottom: 15px;
+}
+
+.activity-desc {
+    font-family: 'Roboto Slab', serif;
+    font-size: 14px;
+}
+
+.site-footer {
+    width: 100%;
+    background-color: #324950;
+    min-height: 100px;
+}
+
+.footer-top {
+    background-color: #2D3F45;
+    width: 100%;
+    padding: 30px 0;
+}
+
+.footer-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.footer-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.footer-nav ul li a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.footer-bottom {
+    background-color: #324950; 
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-copyright {
+    color: #FFFFFF;
+    font-size: 12px;
+    opacity: 0.6;
+    text-transform: uppercase;
+}
+
+.tomato-page.hero-wrapper {
+    background: #FFFFFF !important;
+    height: auto !important;
+    min-height: 100px !important;
+    padding: 0;
+}
+
+.tomato-page .site-header {
+    height: 100px !important;
+}
+
+.main-content-area {
+    background-color: #f9ebeb; 
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 80px;
+}
+
+.product-title-section, 
+.product-description-container, 
+.accent-info-section, 
+.bottom-accent-section {
+    position: relative;
+    width: 100%;
+    max-width: 1097px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.product-title-section {
+    margin-top: 40px;
+}
+
+.main-product-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #33434e;
+    line-height: 1.2;
+}
+
+.title-stars {
+    color: #6a8c45;
+    font-size: 16px;
+    letter-spacing: 5px;
+    margin-top: 25px;
+}
+
+.product-description-container {
+    margin-top: 30px;
+}
+
+.product-text-content p {
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #324950;
+    margin-bottom: 20px;
+}
+
+.accent-info-section {
+    margin-top: 20px;
+}
+
+.accent-line-box {
+    border-left: 3px solid #f07e7e;
+    padding-left: 15px;
+}
+
+.accent-line-box p {
+    font-family: 'Roboto Slab', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #324950;
+}
+
+.white-breeding-card {
+    width: 100%;
+    max-width: 1152px;
+    margin: 40px auto;
+    background-color: #FFFFFF;
+    padding: 40px;
+}
+
+.card-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card-col {
+    flex: 1;
+    min-width: 250px;
+}
+
+.card-col h3 {
+    font-family: 'Roboto Slab', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #33434e;
+    margin-bottom: 12px;
+    min-height: 45px;
+}
+
+.card-divider {
+    width: 100%;
+    height: 1px;
+    background-color: #324950;
+    opacity: 0.3;
+    margin-bottom: 15px;
+}
+
+.card-col p {
+    font-family: 'Roboto Slab', serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #324950;
+}
+
+.products-grid-container {
+    margin: 40px auto 0 auto;
+    width: 100%;
+    max-width: 1110px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+    padding: 0 20px;
+}
+
+.product-item {
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.product-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.product-id {
+    font-family: 'Roboto Slab', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #6a8c45;
+    margin-bottom: 5px;
+}
+
+.product-type {
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    color: #6a8c45;
+}
+
+.bottom-accent-section {
+    margin-top: 40px;
+}
+
+.bottom-accent-section .accent-line-box {
+    padding: 10px 0 10px 20px;
+}
+
+.bottom-accent-section .accent-line-box p {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.product-detail-section {
+    padding: 50px 0 80px 0;
+    background: #f7f7f7 url('images/Union(2).png') no-repeat;
+    background-position: top right;
+    background-size: cover;
+}
+
+.detail-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    font-family: 'Roboto Slab', serif;
+    font-size: 13px;
+    color: #57984C;
+    text-decoration: none;
+}
+
+.back-link-wrapper {
+    margin-bottom: 30px;
+}
+
+.product-flex-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.product-info-left {
+    flex: 1;
+    max-width: 500px;
+}
+
+.product-id-title {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+    font-size: 32px;
+    color: #324950;
+    margin-bottom: 5px;
+}
+
+.product-category-name {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #57984C;
+    margin-bottom: 15px;
+}
+
+.green-stars {
+    color: #6a8c45;
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.promo-highlight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.icon-stack {
+    position: relative;
+    width: 45px;
+    height: 45px;
+}
+
+.bg-circle { width: 100%; height: auto; }
+
+.white-tomatoes {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 25px;
+}
+
+.promo-description {
+    color: #d32f2f;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.section-label {
+    font-family: "Roboto Slab", serif;
+    color: #57984C;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.green-underline {
+    width: 80px;
+    height: 1px;
+    background-color: #57984C;
+    margin-bottom: 15px;
+}
+
+.resistance-info p {
+    font-family: "Roboto Slab", serif;
+    font-size: 14px;
+    color: #324950;
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.product-image-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.image-column-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 450px;
+}
+
+.img-fluid {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.btn-green-pill {
+    display: inline-block;
+    background-color: #57984C;
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-top: 25px;
+}
+
+.btn-green-pill:hover {
+    background-color: #324950;
+}
+
+.additional-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 60px;
+    margin-top: 50px;
+}
+
+.info-column .section-label {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.green-underline.small {
+    width: 80px;
+    height: 1px;
+    margin-bottom: 20px;
+}
+
+.info-list {
+    list-style: none;
+}
+
+.info-list li {
+    font-family: "Roboto Slab", serif;
+    position: relative;
+    padding-left: 15px;
+    font-size: 14px;
+    color: #324950;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.info-list li::before {
+    content: "•";
+    color: #57984C;
+    font-size: 18px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+.contact-hero-banner {
+    width: 100%;
+    line-height: 0;
+}
+
+.contact-hero-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.contact-section {
+    padding: 50px 0 70px 0;
+    background-color: #f7f7f7;
+}
+
+.contact-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-title {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+    font-size: 36px;
+    color: #324950;
+    margin-bottom: 5px;
+}
+
+.grid-contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 60px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    color: #324950;
+    margin-bottom: 6px;
+}
+
+.input-group input, 
+.input-group select, 
+.input-group textarea {
+    border: 1px solid #d1d1d1;
+    border-radius: 5px;
+    padding: 10px 12px;
+    font-size: 14px;
+    background: #fff;
+    outline: none;
+}
+
+.flex-grow-group {
+    flex-grow: 1;
+}
+
+.flex-grow-group textarea {
+    height: 100%;
+    min-height: 120px;
+    resize: none;
+}
+
+.captcha-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.captcha-image-block label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.captcha-img-wrapper img {
+    height: 35px;
+    width: auto;
+}
+
+.captcha-input-field {
+    width: 90px;
+}
+
+.address-section {
+    padding: 40px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.address-title {
+    font-family: 'Roboto Slab', serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #57984C;
+    margin-bottom: 10px;
+}
+
+.address-underline {
+    width: 60px;
+    height: 2px;
+    background-color: #57984C;
+    margin: 0 auto 15px auto;
+}
+
+.address-details p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.phone-color {
+    color: #57984C;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .site-header { 
+        height: auto !important; 
+        padding: 20px; 
+        flex-direction: column; 
+        justify-content: center; 
+    }
+
+    .header-right {
+        align-items: center;
+    }
+
+    .main-nav {
+        position: static;
+        margin-top: 15px;
+    }
+    
+    .main-nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-wrapper { 
+        height: auto; 
+        min-height: 500px; 
+    }
+
+    .hero-content { padding-top: 100px; }
+
+    .search-container { display: none; } 
+
+    .info-row, .info-row.reverse {
+        flex-direction: column !important;
+        text-align: center;
+        align-items: center;
+        margin-bottom: 50px;
+    }
+
+    .info-description { max-width: 100%; }
+
+    .info-image img { 
+        width: 100%; 
+        max-width: 400px; 
+        margin-top: 20px; 
+    }
+
+    .activities-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .product-flex-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .product-info-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 100%;
+    }
+
+    .resistance-info p {
+        text-align: center;
+    }
+
+    .product-image-right {
+        justify-content: center;
+        margin-top: 30px;
+    }
+
+    .image-column-container {
+        align-items: center;
+    }
+
+    .grid-contact-form {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .footer-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title { font-size: 24px; }
+    .info-title { font-size: 28px; }
+    .activities-title { font-size: 28px; }
+    .product-id-title { font-size: 24px; }
+    .product-category-name { font-size: 18px; }
+    .contact-title { font-size: 28px; }
+}

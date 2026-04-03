@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agridera Seeds & Agriculture - Pineapples</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500&family=Roboto:wght@400;500&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <section class="hero-wrapper tomato-page">
+            <div class="container hero-container">
+                <header class="site-header">
+                    <div class="logo">
+                        <a href="index.html"><img src="images/Logo@2x.png" alt="Agridera Logo"></a>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-container">
+                            <input type="text" placeholder="Search">
+                            <img src="images/ico_search.png" alt="Search">
+                        </div>
+                        <div class="menu-toggle" onclick="document.querySelector('.main-nav').classList.toggle('active')">☰</div>
+                        <nav class="main-nav">
+                            <ul>
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="#">Company Profile</a></li>
+                                <li><a href="ananas.html">Products</a></li>
+                                <li><a href="#">Services</a></li>
+                                <li><a href="#">R & D</a></li>
+                                <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </header>
+            </div>
+        </section>
+
+        <section class="page-banner">
+            <img src="images/ananas_0.jpg" alt="Pineapple Banner">
+        </section>
+
+        <main class="main-content-area" style="background-color: #f9fbe7;">
+            <section class="product-title-section">
+                <h1 class="main-product-title">Agridera Tropical Pineapple Varieties</h1>
+                <div class="title-stars">*****</div>
+            </section>
+
+            <section class="product-description-container">
+                <div class="product-text-content">
+                    <p>Agridera розширює горизонти, пропонуючи найкращі селекційні рішення для вирощування ананасів. 
+                       <strong>Ми інвестуємо в дослідження, щоб забезпечити стійкість рослин до хвороб та високу якість плодів для споживачів у всьому світі.</strong>
+                    </p>
+                    <p>Наша програма селекції зосереджена на покращенні смакових якостей, цукристості (Brix) та адаптації до різних кліматичних умов — від засушливих регіонів до вологих тропіків.</p>
+                    <p>Нижче представлені наші основні гібриди та сортові групи, кожна з яких має унікальні характеристики форми, кольору м’якоті та аромату.</p>
+                </div>
+            </section>
+
+            <section class="products-grid-container">
+                <div class="product-item" v-for="p in products" :key="p.id">
+                    <a :href="'ananas_one.html#' + p.id">
+                        <img :src="'images/' + p.image" :alt="p.title">
+                    </a>
+                    <div class="product-info">
+                        <a :href="'ananas_one.html#' + p.id" style="text-decoration: none; color: inherit;">
+                            <h4 class="product-id">{{ p.title }}</h4>
+                        </a>
+                        <p class="product-type">{{ p.short_text }}</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-top">
+                <div class="container footer-container">
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="#">PROFILE</a></li>
+                            <li><a href="#">MANAGEMENT</a></li>
+                            <li><a href="ananas.html">PRODUCTS</a></li>
+                            <li><a href="#">R&D</a></li>
+                            <li><a href="#">LINKS</a></li>
+                            <li><a href="#">SITEMAP</a></li>
+                            <li><a href="contact.html">CONTACT</a></li>
+                        </ul>
+                    </nav>
+                    <div class="footer-socials">
+                        <a href="#"><img src="images/Ico_in.png" alt="Linkedin" class="footer-icon"></a>
+                        <a href="#"><img src="images/Ico_inst.png" alt="Instagram" class="footer-icon"></a>
+                        <a href="#"><img src="images/Ico_tube.png" alt="YouTube" class="footer-icon"></a>
+                        <a href="#"><img src="images/Ico_tw.png" alt="Twitter" class="footer-icon"></a>
+                        <a href="#"><img src="images/Ico_fb.png" alt="Facebook" class="footer-icon"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">AGRIDERA SEEDS & AGRICULTURE LTD. © 2026</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
